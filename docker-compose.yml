@@ -1,0 +1,25 @@
+# Pocket Bank — local dependencies.
+#
+# For now this only runs Postgres, so you have a database to build against
+# without installing it on your machine. Start it with:
+#
+#     docker compose up -d db
+#
+# In Level 7 ("Ship It") you'll add your own `api` and `frontend` services here
+# and run the whole stack with one command.
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: pocket-bank-db
+    environment:
+      POSTGRES_USER: pocket
+      POSTGRES_PASSWORD: pocket
+      POSTGRES_DB: pocketbank
+    ports:
+      - "5432:5432"
+    volumes:
+      - pocket-bank-data:/var/lib/postgresql/data
+
+volumes:
+  pocket-bank-data:
